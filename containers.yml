@@ -117,7 +117,7 @@ mpi-rocky8-cuda-gcc:
     - "mpich{{ package("mpich") }}"
     - "openmpi{{ package("openmpi") }}"
   release: true
-  date: "20261027"
+  date: "20261130"
 mpi-rocky8-gcc:
   from: compiler-rocky8-gcc
   dockerfile: rocky-gcc
@@ -128,7 +128,7 @@ mpi-rocky8-gcc:
     - "mpich{{ package("mpich") }}"
     - "openmpi{{ package("openmpi") }}"
   release: true
-  date: "20261027"
+  date: "20261130"
 mpi-rocky8-oneapi:
   from: compiler-rocky8-gcc
   dockerfile: rocky8-oneapi
@@ -150,7 +150,7 @@ mpi-rocky9-gcc:
     - "mpich{{ package("mpich-rocky9") }}"
     - "openmpi{{ package("openmpi") }}"
   release: true
-  date: "20261027"
+  date: "20261130"
 mpi-ubuntu24-cuda-gcc:
   from: compiler-ubuntu24-cuda-gcc
   dockerfile: ubuntu
@@ -161,7 +161,7 @@ mpi-ubuntu24-cuda-gcc:
     - "mpich{{ package("mpich") }}"
     - "openmpi{{ package("openmpi") }}"
   release: true
-  date: "20261027"
+  date: "20261130"
 mpi-ubuntu24-clang:
   from: compiler-ubuntu24-clang
   dockerfile: ubuntu
@@ -172,7 +172,7 @@ mpi-ubuntu24-clang:
     - "mpich{{ package("mpich") }}"
     - "openmpi{{ package("openmpi") }}"
   release: true
-  date: "20261027"
+  date: "20261130"
 mpi-ubuntu24-gcc:
   from: compiler-ubuntu24-gcc
   dockerfile: ubuntu
@@ -183,7 +183,7 @@ mpi-ubuntu24-gcc:
     - "mpich{{ package("mpich") }}"
     - "openmpi{{ package("openmpi") }}"
   release: true
-  date: "20261027"
+  date: "20261130"
 mpi-ubuntu24-gccmin:
   from: compiler-ubuntu24-gccmin
   dockerfile: ubuntu
