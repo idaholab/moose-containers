@@ -65,14 +65,24 @@ jobs:
           allow-unsafe-pr-checkout: true
       - name: Check pull request
         # A symlink could point the build at files outside of pr/, such as
-        # the registry login. Checked once here: every job that uses pr/
-        # waits on this one, and checks out the same commit.
+        # the registry login, so each one must resolve to a file in pr/ (and
+        # not in pr/.git). Checked once here: every job that uses pr/ waits
+        # on this one, and checks out the same commit.
         shell: bash
         run: |
-          links=$(find pr -path pr/.git -prune -o -type l -print)
-          if [ -n "$links" ]; then
-            echo "::error::Pull requests from forks can't contain symlinks:"
-            echo "$links"
+          root=$(realpath pr)
+          bad=()
+          while IFS= read -r -d '' link; do
+            target=$(realpath -m -- "$link")
+            case "$target" in
+              "$root/.git" | "$root/.git/"*) bad+=("$link") ;;
+              "$root/"*) ;;
+              *) bad+=("$link") ;;
+            esac
+          done < <(find pr -path pr/.git -prune -o -type l -print0)
+          if [ ${#bad[@]} -ne 0 ]; then
+            echo "::error::Pull requests from forks can't contain symlinks that point outside of the repository, or into .git:"
+            printf '%s\n' "${bad[@]}"
             exit 1
           fi
 
