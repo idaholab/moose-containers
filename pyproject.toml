@@ -5,11 +5,11 @@ description = "Utilities for building MOOSE base containers"
 requires-python = ">=3.14"
 dependencies = [
     "jinja2==3.1.6",
-    "pyyaml==6.0.3",
+    "pyyaml==6.0.4",
     "tabulate==0.10.0",
     "requests==2.34.2",
-    "ruff==0.17.2",
-    "pydantic==2.14.1",
+    "ruff==0.17.6",
+    "pydantic==2.14.4",
 ]
 
 [project.scripts]
@@ -33,7 +33,7 @@ ignore = ["D203", "D213"]
 
 [dependency-groups]
 dev = [
-    "pytest==9.1.1",
+    "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "responses==0.26.3",
 ]
