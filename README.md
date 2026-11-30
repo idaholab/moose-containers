@@ -289,9 +289,9 @@ It runs in two parts:
 The approved run uses `main`'s workflow, tooling, and build action. It takes only the
 pull request's `containers.yml`, `packages.yml`, and Docker contexts, and only from the
 commit that was approved. Changes a fork makes to `.github` or `moosecontainers` are
-tested in part 1 but aren't used to build. A fork can't contain symlinks. Its
-configuration values may only use characters that are safe in tags, paths, and build
-arguments.
+tested in part 1 but aren't used to build. A fork's symlinks must point to files in the
+repository. Its configuration values may only use characters that are safe in tags,
+paths, and build arguments.
 
 GitHub blocks `pull_request_target` in public repositories unless an Actions policy
 allows it. The repository's policy is kept in
