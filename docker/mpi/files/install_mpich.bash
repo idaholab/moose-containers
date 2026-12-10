@@ -29,6 +29,10 @@ if [ -n "${CUDA_DIR:-}" ]; then
   CONFIGURE_ARGS=("--with-cuda=${CUDA_DIR}" "${CONFIGURE_ARGS[@]}")
 fi
 
+if [ -n "${ROCM_PATH:-}" ]; then
+  CONFIGURE_ARGS=("--with-hip=${ROCM_PATH}" "${CONFIGURE_ARGS[@]}")
+fi
+
 mkdir -p "${MPICH_DIR}/logs"
 curl -L "$MPICH_URL" -o "$MPICH_TAR"
 tar xf "$MPICH_TAR" -C "$BUILD_DIR"
