@@ -2,6 +2,7 @@
 # Used for:
 #
 #   moose-compiler-ubuntu24-cuda-gcc
+#   moose-compiler-ubuntu24-rocm-gcc
 #   moose-compiler-ubuntu24-gcc
 #
 # Required build arguments:

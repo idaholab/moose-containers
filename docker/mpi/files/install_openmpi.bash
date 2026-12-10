@@ -30,6 +30,10 @@ if [ -n "${CUDA_DIR:-}" ]; then
   CONFIGURE_ARGS=("--with-cuda=${CUDA_DIR}" "${CONFIGURE_ARGS[@]}")
 fi
 
+if [ -n "${ROCM_PATH:-}" ]; then
+  CONFIGURE_ARGS=("--with-rocm=${ROCM_PATH}" "${CONFIGURE_ARGS[@]}")
+fi
+
 mkdir -p "${OPENMPI_DIR}/logs"
 curl -L "$OPENMPI_URL" -o "$OPENMPI_TAR"
 tar xf "$OPENMPI_TAR" -C "$BUILD_DIR"

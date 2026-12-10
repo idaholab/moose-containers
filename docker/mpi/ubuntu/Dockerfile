@@ -2,6 +2,7 @@
 # Used for:
 #
 #   moose-mpi-ubuntu24-cuda-gcc
+#   moose-mpi-ubuntu24-rocm-gcc
 #   moose-mpi-ubuntu24-gcc
 #
 # Required build arguments:

@@ -5,6 +5,7 @@ ubuntu24: "24.04"
 
 # version defaults
 cuda: "13.3.1"
+rocm: "10.2.0"
 mpich: "5.0.2"
 openmpi: "5.0.11"
 oneapi: "2026.2.0"

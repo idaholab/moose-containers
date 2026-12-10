@@ -34,6 +34,16 @@ base-ubuntu24:
   tags:
     - "{{ package("ubuntu24") }}"
   date: "20261027"
+base-ubuntu24-rocm:
+  dockerfile: ubuntu24-rocm
+  build-args:
+    ROCM_VERSION: "{{ package("rocm") }}"
+    UBUNTU_VERSION: "{{ package("ubuntu24") }}"
+    ORAS_VERSION: "{{ package("oras") }}"
+  tags:
+    - "{{ package("ubuntu24") }}"
+    - "rocm{{ package("rocm") }}"
+  date: "20261210"
 base-ubuntu24-cuda:
   dockerfile: ubuntu24-cuda
   build-args:
@@ -96,6 +106,14 @@ compiler-ubuntu24-gccmin:
   tags:
     - "gcc{{ package("gcc-min-ubuntu24") }}"
   date: "20261027"
+compiler-ubuntu24-rocm-gcc:
+  from: base-ubuntu24-rocm
+  dockerfile: ubuntu-gcc
+  build-args:
+    GCC_VERSION: "{{ package("gcc-ubuntu24") }}"
+  tags:
+    - "gcc{{ package("gcc-ubuntu24") }}"
+  date: "20261210"
 compiler-ubuntu24-cuda-gcc:
   from: base-ubuntu24-cuda
   dockerfile: ubuntu-gcc
@@ -162,6 +180,17 @@ mpi-ubuntu24-cuda-gcc:
     - "openmpi{{ package("openmpi") }}"
   release: true
   date: "20261130"
+mpi-ubuntu24-rocm-gcc:
+  from: compiler-ubuntu24-rocm-gcc
+  dockerfile: ubuntu
+  build-args:
+    MPICH_VERSION: "{{ package("mpich") }}"
+    OPENMPI_VERSION: "{{ package("openmpi") }}"
+  tags:
+    - "mpich{{ package("mpich") }}"
+    - "openmpi{{ package("openmpi") }}"
+  release: true
+  date: "20261210"
 mpi-ubuntu24-clang:
   from: compiler-ubuntu24-clang
   dockerfile: ubuntu
