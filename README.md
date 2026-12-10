@@ -215,7 +215,7 @@ it by hand.
 | `moose-base-rocky9` | Rocky Linux 9 |
 | `moose-base-ubuntu24` | Ubuntu 24.04 |
 | `moose-base-ubuntu24-cuda` | Ubuntu 24.04 with the NVIDIA CUDA toolkit |
-| `moose-base-ubuntu24-rocm` | Ubuntu 24.04 with the AMD ROCm toolkit (HIP and math libraries) |
+| `moose-base-ubuntu24-rocm` | Ubuntu 24.04 with the AMD ROCm toolkit |
 
 ### Compiler images
 
@@ -242,7 +242,7 @@ it by hand.
 | `moose-mpi-ubuntu24-gccmin` | MPICH built with the minimum supported GCC on Ubuntu 24.04 |
 | `moose-mpi-ubuntu24-clang` | MPICH and OpenMPI built with Clang on Ubuntu 24.04 |
 | `moose-mpi-ubuntu24-cuda-gcc` | MPICH and OpenMPI built with GCC on Ubuntu 24.04 with CUDA |
-| `moose-mpi-ubuntu24-rocm-gcc` | MPICH and OpenMPI (with ROCm support) built with GCC on Ubuntu 24.04 with ROCm |
+| `moose-mpi-ubuntu24-rocm-gcc` | MPICH and OpenMPI built with GCC on Ubuntu 24.04 with ROCm |
 
 ### Using an image
 
