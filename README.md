@@ -148,6 +148,7 @@ flowchart LR
         b_r9[base-rocky9]
         b_u24[base-ubuntu24]
         b_u24c[base-ubuntu24-cuda]
+        b_u24r[base-ubuntu24-rocm]
     end
     subgraph compiler
         c_r8g[compiler-rocky8-gcc]
@@ -157,6 +158,7 @@ flowchart LR
         c_u24gm[compiler-ubuntu24-gccmin]
         c_u24cl[compiler-ubuntu24-clang]
         c_u24cg[compiler-ubuntu24-cuda-gcc]
+        c_u24rg[compiler-ubuntu24-rocm-gcc]
     end
     subgraph mpi
         m_r8g[mpi-rocky8-gcc]
@@ -167,6 +169,7 @@ flowchart LR
         m_u24gm[mpi-ubuntu24-gccmin]
         m_u24cl[mpi-ubuntu24-clang]
         m_u24cg[mpi-ubuntu24-cuda-gcc]
+        m_u24rg[mpi-ubuntu24-rocm-gcc]
     end
     b_r8 --> c_r8g --> m_r8g
     c_r8g --> m_r8o
@@ -176,6 +179,7 @@ flowchart LR
     b_u24 --> c_u24gm --> m_u24gm
     b_u24 --> c_u24cl --> m_u24cl
     b_u24c --> c_u24cg --> m_u24cg
+    b_u24r --> c_u24rg --> m_u24rg
 ```
 
 Every image is published as `moose-<name>`, for example `moose-mpi-rocky8-gcc`. Exact
@@ -199,6 +203,7 @@ it by hand.
 | [`moose-mpi-ubuntu24-cuda-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-cuda-gcc) | `24.04-cuda13.3.1-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261130`  |
 | [`moose-mpi-ubuntu24-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-gcc)           | `24.04-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261130`             |
 | [`moose-mpi-ubuntu24-gccmin`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-gccmin)     | `24.04-gcc9.5.0-mpich5.0.2-20261027`                            |
+| [`moose-mpi-ubuntu24-rocm-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-rocm-gcc) | `24.04-rocm10.2.0-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261210`  |
 <!-- releases:end -->
 
 ### Base images
@@ -210,6 +215,7 @@ it by hand.
 | `moose-base-rocky9` | Rocky Linux 9 |
 | `moose-base-ubuntu24` | Ubuntu 24.04 |
 | `moose-base-ubuntu24-cuda` | Ubuntu 24.04 with the NVIDIA CUDA toolkit |
+| `moose-base-ubuntu24-rocm` | Ubuntu 24.04 with the AMD ROCm toolkit (HIP and math libraries) |
 
 ### Compiler images
 
@@ -222,6 +228,7 @@ it by hand.
 | `moose-compiler-ubuntu24-gccmin` | The oldest GCC that MOOSE supports, on Ubuntu 24.04 |
 | `moose-compiler-ubuntu24-clang` | LLVM Clang on Ubuntu 24.04, with GCC's gfortran for Fortran |
 | `moose-compiler-ubuntu24-cuda-gcc` | GCC on Ubuntu 24.04 with CUDA |
+| `moose-compiler-ubuntu24-rocm-gcc` | GCC on Ubuntu 24.04 with ROCm |
 
 ### MPI images
 
@@ -235,6 +242,7 @@ it by hand.
 | `moose-mpi-ubuntu24-gccmin` | MPICH built with the minimum supported GCC on Ubuntu 24.04 |
 | `moose-mpi-ubuntu24-clang` | MPICH and OpenMPI built with Clang on Ubuntu 24.04 |
 | `moose-mpi-ubuntu24-cuda-gcc` | MPICH and OpenMPI built with GCC on Ubuntu 24.04 with CUDA |
+| `moose-mpi-ubuntu24-rocm-gcc` | MPICH and OpenMPI (with ROCm support) built with GCC on Ubuntu 24.04 with ROCm |
 
 ### Using an image
 
