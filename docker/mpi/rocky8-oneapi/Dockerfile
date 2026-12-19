@@ -13,9 +13,14 @@
 ARG BUILD_FROM=unset
 FROM $BUILD_FROM
 
-# Install intel oneapi
+# Install intel oneapi, pinned to ONEAPI_VERSION (the repo keeps old versions
+# but an unpinned install always gets the latest)
+ARG ONEAPI_VERSION
 COPY rocky8-oneapi/files/oneAPI.repo /etc/yum.repos.d/oneAPI.repo
-RUN dnf install -y intel-oneapi-compiler-dpcpp-cpp intel-oneapi-openmp intel-oneapi-compiler-fortran && \
+RUN dnf install -y \
+        "intel-oneapi-compiler-dpcpp-cpp-${ONEAPI_VERSION}" \
+        "intel-oneapi-openmp-${ONEAPI_VERSION}" \
+        "intel-oneapi-compiler-fortran-${ONEAPI_VERSION}" && \
     dnf clean all
 
 # Store the variables we need from the "setvars.sh" script and add to environment
@@ -24,7 +29,6 @@ RUN --mount=type=bind,source=rocky8-oneapi/files/setup_vars.bash,target=/root/se
     /bin/bash /root/setup_vars.bash "$ONEAPI_SETVARS"
 
 # Check oneapi version
-ARG ONEAPI_VERSION
 RUN . "$ONEAPI_SETVARS" && \
     icx --version && \
     icx --version | grep -q "Compiler $ONEAPI_VERSION "
