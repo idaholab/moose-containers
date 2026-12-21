@@ -5,10 +5,10 @@ description = "Utilities for building MOOSE base containers"
 requires-python = ">=3.14"
 dependencies = [
     "jinja2==3.1.6",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
     "tabulate==0.10.0",
     "requests==2.34.2",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
     "pydantic==2.14.4",
 ]
 
