@@ -203,7 +203,7 @@ it by hand.
 | [`moose-mpi-ubuntu24-cuda-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-cuda-gcc) | `24.04-cuda13.3.1-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261219`  |
 | [`moose-mpi-ubuntu24-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-gcc)           | `24.04-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261219`             |
 | [`moose-mpi-ubuntu24-gccmin`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-gccmin)     | `24.04-gcc9.5.0-mpich5.0.2-20261219`                            |
-| [`moose-mpi-ubuntu24-rocm-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-rocm-gcc) | `24.04-rocm10.2.0-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261210`  |
+| [`moose-mpi-ubuntu24-rocm-gcc`](https://github.com/idaholab/moose-containers/pkgs/container/moose-containers%2Fmoose-mpi-ubuntu24-rocm-gcc) | `24.04-rocm10.2.0-gcc14.2.0-mpich5.0.2-openmpi5.0.11-20261222`  |
 <!-- releases:end -->
 
 ### Base images
