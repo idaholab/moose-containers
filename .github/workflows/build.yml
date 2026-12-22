@@ -458,6 +458,45 @@ jobs:
           uri: ${{ fromJSON(needs.prepare.outputs.containers)['base-ubuntu24'].uri }}
           build-args: ${{ fromJSON(needs.prepare.outputs.containers)['base-ubuntu24'].build_args }}
 
+  base-ubuntu24-rocm:
+    name: "base-ubuntu24-rocm"
+    needs: [prepare]
+    if: >-
+      !cancelled()
+      && needs.prepare.result == 'success'
+      && needs.prepare.outputs.containers != ''
+      && fromJSON(needs.prepare.outputs.containers)['base-ubuntu24-rocm'].changed
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout pull request
+        # As data only; see the top of this file
+        if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+          fetch-depth: 1
+          # Required to check out a fork on pull_request_target. Safe here,
+          # as nothing from pr/ is run on the runner
+          allow-unsafe-pr-checkout: true
+      - name: Build
+        uses: ./.github/actions/build
+        with:
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
+          root: ${{ github.event_name == 'pull_request_target' && 'pr' || '.' }}
+          context: ${{ fromJSON(needs.prepare.outputs.containers)['base-ubuntu24-rocm'].context }}
+          file: ${{ fromJSON(needs.prepare.outputs.containers)['base-ubuntu24-rocm'].file }}
+          uri: ${{ fromJSON(needs.prepare.outputs.containers)['base-ubuntu24-rocm'].uri }}
+          build-args: ${{ fromJSON(needs.prepare.outputs.containers)['base-ubuntu24-rocm'].build_args }}
+
   base-ubuntu24-cuda:
     name: "base-ubuntu24-cuda"
     needs: [prepare]
@@ -737,6 +776,46 @@ jobs:
           uri: ${{ fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-gccmin'].uri }}
           build-args: ${{ fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-gccmin'].build_args }}
 
+  compiler-ubuntu24-rocm-gcc:
+    name: "compiler-ubuntu24-rocm-gcc"
+    needs: [prepare, base-ubuntu24-rocm]
+    if: >-
+      !cancelled()
+      && needs.prepare.result == 'success'
+      && needs.prepare.outputs.containers != ''
+      && contains(fromJSON('["success", "skipped"]'), needs.base-ubuntu24-rocm.result)
+      && fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-rocm-gcc'].changed
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout pull request
+        # As data only; see the top of this file
+        if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+          fetch-depth: 1
+          # Required to check out a fork on pull_request_target. Safe here,
+          # as nothing from pr/ is run on the runner
+          allow-unsafe-pr-checkout: true
+      - name: Build
+        uses: ./.github/actions/build
+        with:
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
+          root: ${{ github.event_name == 'pull_request_target' && 'pr' || '.' }}
+          context: ${{ fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-rocm-gcc'].context }}
+          file: ${{ fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-rocm-gcc'].file }}
+          uri: ${{ fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-rocm-gcc'].uri }}
+          build-args: ${{ fromJSON(needs.prepare.outputs.containers)['compiler-ubuntu24-rocm-gcc'].build_args }}
+
   compiler-ubuntu24-cuda-gcc:
     name: "compiler-ubuntu24-cuda-gcc"
     needs: [prepare, base-ubuntu24-cuda]
@@ -977,6 +1056,46 @@ jobs:
           uri: ${{ fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-cuda-gcc'].uri }}
           build-args: ${{ fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-cuda-gcc'].build_args }}
 
+  mpi-ubuntu24-rocm-gcc:
+    name: "mpi-ubuntu24-rocm-gcc"
+    needs: [prepare, compiler-ubuntu24-rocm-gcc]
+    if: >-
+      !cancelled()
+      && needs.prepare.result == 'success'
+      && needs.prepare.outputs.containers != ''
+      && contains(fromJSON('["success", "skipped"]'), needs.compiler-ubuntu24-rocm-gcc.result)
+      && fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-rocm-gcc'].changed
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout pull request
+        # As data only; see the top of this file
+        if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+          fetch-depth: 1
+          # Required to check out a fork on pull_request_target. Safe here,
+          # as nothing from pr/ is run on the runner
+          allow-unsafe-pr-checkout: true
+      - name: Build
+        uses: ./.github/actions/build
+        with:
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
+          root: ${{ github.event_name == 'pull_request_target' && 'pr' || '.' }}
+          context: ${{ fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-rocm-gcc'].context }}
+          file: ${{ fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-rocm-gcc'].file }}
+          uri: ${{ fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-rocm-gcc'].uri }}
+          build-args: ${{ fromJSON(needs.prepare.outputs.containers)['mpi-ubuntu24-rocm-gcc'].build_args }}
+
   mpi-ubuntu24-clang:
     name: "mpi-ubuntu24-clang"
     needs: [prepare, compiler-ubuntu24-clang]
@@ -1105,6 +1224,7 @@ jobs:
       - mpi-rocky8-oneapi
       - mpi-rocky9-gcc
       - mpi-ubuntu24-cuda-gcc
+      - mpi-ubuntu24-rocm-gcc
       - mpi-ubuntu24-clang
       - mpi-ubuntu24-gcc
       - mpi-ubuntu24-gccmin
